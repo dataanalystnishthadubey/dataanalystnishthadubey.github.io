@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nishtha Dubey is a data analyst specializing in SQL, Excel, and Power BI.">
+  <meta name="theme-color" content="#111827">
+  <title>Nishtha Dubey | Data Analyst</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #111827;
+      --muted: #64748b;
+      --paper: #f8fafc;
+      --white: #ffffff;
+      --blue: #2563eb;
+      --cyan: #06b6d4;
+      --line: #e2e8f0;
+      --navy: #0f172a;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "DM Sans", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1120px, calc(100% - 40px)); margin-inline: auto; }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(248, 250, 252, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    .nav-inner {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      font-family: "Manrope", sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .brand span { color: var(--blue); }
+    .nav-links { display: flex; gap: 28px; font-size: 14px; font-weight: 600; color: #475569; }
+    .nav-links a:hover { color: var(--blue); }
+
+    .hero {
+      min-height: 610px;
+      display: grid;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      right: -180px;
+      top: -220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.12), transparent 68%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.65fr;
+      align-items: center;
+      gap: 60px;
+      padding: 80px 0;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--blue);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 2px;
+      background: var(--blue);
+    }
+    h1, h2, h3 { font-family: "Manrope", sans-serif; line-height: 1.12; margin-top: 0; }
+    h1 { max-width: 760px; font-size: clamp(48px, 7vw, 82px); letter-spacing: -0.055em; margin-bottom: 24px; }
+    h1 span {
+      color: transparent;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+    .hero-copy { max-width: 620px; font-size: 19px; color: var(--muted); }
+    .hero-actions { display: flex; gap: 12px; margin-top: 32px; }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 10px;
+      background: var(--blue);
+      color: white;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.18);
+      transition: 180ms ease;
+    }
+    .button:hover { transform: translateY(-2px); background: #1d4ed8; }
+    .button.secondary {
+      background: white;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      box-shadow: none;
+    }
+    .portrait-wrap {
+      width: 280px;
+      height: 280px;
+      margin-left: auto;
+      border-radius: 28px;
+      padding: 10px;
+      background: white;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.12);
+      transform: rotate(3deg);
+    }
+    .portrait-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 20px;
+      background: #e2e8f0;
+    }
+
+    section { padding: 96px 0; }
+    .section-heading { max-width: 700px; margin-bottom: 44px; }
+    .section-heading h2 { font-size: clamp(34px, 5vw, 52px); letter-spacing: -0.04em; margin-bottom: 14px; }
+    .section-heading p { color: var(--muted); font-size: 18px; margin: 0; }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .about-text { color: #475569; font-size: 17px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+    .stat {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px 16px;
+      text-align: center;
+    }
+    .stat strong { display: block; font-family: "Manrope", sans-serif; font-size: 28px; color: var(--blue); }
+    .stat span { color: var(--muted); font-size: 13px; }
+
+    .skills { background: var(--navy); color: white; }
+    .skills .section-heading p { color: #94a3b8; }
+    .skill-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .skill-card {
+      min-height: 180px;
+      padding: 24px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.035);
+    }
+    .skill-card .number {
+      display: block;
+      color: #38bdf8;
+      font: 700 12px "Manrope", sans-serif;
+      letter-spacing: 0.12em;
+      margin-bottom: 40px;
+    }
+    .skill-card h3 { margin-bottom: 8px; font-size: 20px; }
+    .skill-card p { color: #94a3b8; font-size: 14px; margin: 0; }
+
+    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .project-card {
+      min-height: 260px;
+      padding: 30px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: 180ms ease;
+    }
+    .project-card:hover { transform: translateY(-4px); border-color: #bfdbfe; box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08); }
+    .project-card h3 { font-size: 24px; margin-bottom: 10px; }
+    .project-card p { color: var(--muted); margin: 0; }
+    .project-meta { display: flex; align-items: center; justify-content: space-between; margin-top: 30px; }
+    .tag {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 6px 10px;
+      background: #eff6ff;
+      color: #1d4ed8;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .arrow { font-size: 22px; color: var(--blue); }
+
+    .contact {
+      background: linear-gradient(135deg, #eff6ff, #ecfeff);
+      text-align: center;
+    }
+    .contact h2 { font-size: clamp(38px, 6vw, 58px); letter-spacing: -0.04em; margin-bottom: 16px; }
+    .contact p { color: var(--muted); max-width: 620px; margin: 0 auto 28px; font-size: 18px; }
+
+    footer {
+      padding: 28px 0;
+      background: var(--navy);
+      color: #94a3b8;
+      font-size: 14px;
+    }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; }
+    .footer-links { display: flex; gap: 18px; }
+    .footer-links a:hover { color: white; }
+
+    @media (max-width: 800px) {
+      .container { width: min(100% - 32px, 1120px); }
+      .nav-links { display: none; }
+      .hero-grid { grid-template-columns: 1fr; gap: 44px; padding: 52px 0 72px; }
+      .portrait-wrap { width: 220px; height: 220px; margin: 0; }
+      h1 { font-size: clamp(44px, 13vw, 64px); }
+      .about-grid, .project-grid { grid-template-columns: 1fr; }
+      .skill-grid { grid-template-columns: repeat(2, 1fr); }
+      section { padding: 72px 0; }
+    }
+    @media (max-width: 520px) {
+      .stats, .skill-grid { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; }
+      .button { width: 100%; }
+      .footer-inner { align-items: flex-start; gap: 16px; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a class="brand" href="#">Nishtha<span>.</span></a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Data Analyst</div>
+        <h1>Turning data into <span>meaningful insights.</span></h1>
+        <p class="hero-copy">I’m Nishtha Dubey, a data analyst focused on SQL, Excel, and Power BI—making complex information clear, useful, and actionable.</p>
+        <div class="hero-actions">
+          <a class="button" href="#projects">View my work</a>
+          <a class="button secondary" href="https://github.com/dataanalystnishthadubey" target="_blank" rel="noreferrer">GitHub profile</a>
+        </div>
+      </div>
+      <div class="portrait-wrap">
+        <img src="https://avatars.githubusercontent.com/u/367508213?v=4" alt="Nishtha Dubey">
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="about">
+      <div class="container about-grid">
+        <div class="section-heading">
+          <div class="eyebrow">About me</div>
+          <h2>Curious by nature. Analytical by practice.</h2>
+          <p>I explore data, answer business questions, and communicate findings clearly.</p>
+        </div>
+        <div class="about-text">
+          <p>I have 2 years of combined experience across professional work and hands-on projects. I build practical skills in querying databases, cleaning and analyzing data, and creating reports that help stakeholders see what matters.</p>
+          <div class="stats">
+            <div class="stat"><strong>2+</strong><span>Years experience</span></div>
+            <div class="stat"><strong>12</strong><span>Public repos</span></div>
+            <div class="stat"><strong>3</strong><span>Core tools</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="skills" id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Core skills</div>
+          <h2>My data toolkit.</h2>
+          <p>From database queries to executive-ready dashboards, I work across the full analysis workflow.</p>
+        </div>
+        <div class="skill-grid">
+          <article class="skill-card">
+            <span class="number">01</span>
+            <h3>SQL</h3>
+            <p>Advanced querying, joins, aggregations, subqueries, and database analysis.</p>
+          </article>
+          <article class="skill-card">
+            <span class="number">02</span>
+            <h3>SQLite</h3>
+            <p>Lightweight data analysis and hands-on SQL problem solving.</p>
+          </article>
+          <article class="skill-card">
+            <span class="number">03</span>
+            <h3>Microsoft Excel</h3>
+            <p>Data cleaning, formulas, pivot tables, and structured reporting.</p>
+          </article>
+          <article class="skill-card">
+            <span class="number">04</span>
+            <h3>Power BI</h3>
+            <p>Interactive dashboards, visual storytelling, and business reporting.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <div class="eyebrow">Selected work</div>
+          <h2>Projects & practice.</h2>
+          <p>A selection of hands-on repositories exploring SQL, analytics, statistics, and business data.</p>
+        </div>
+        <div class="project-grid">
+          <a class="project-card" href="https://github.com/dataanalystnishthadubey/E-commerce-Sales-Analytics" target="_blank" rel="noreferrer">
+            <div>
+              <h3>E-commerce Sales Analytics</h3>
+              <p>Hands-on analysis focused on e-commerce sales performance and actionable insights.</p>
+            </div>
+            <div class="project-meta"><span class="tag">Analytics</span><span class="arrow">↗</span></div>
+          </a>
+          <a class="project-card" href="https://github.com/dataanalystnishthadubey/IT-Support-Operations-Analytics" target="_blank" rel="noreferrer">
+            <div>
+              <h3>IT Support Operations</h3>
+              <p>Operational analytics for understanding IT support activity, trends, and performance.</p>
+            </div>
+            <div class="project-meta"><span class="tag">Operations</span><span class="arrow">↗</span></div>
+          </a>
+          <a class="project-card" href="https://github.com/dataanalystnishthadubey/advance-sql" target="_blank" rel="noreferrer">
+            <div>
+              <h3>Advanced SQL</h3>
+              <p>Advanced SQL topics, interview questions, and worked solutions.</p>
+            </div>
+            <div class="project-meta"><span class="tag">SQL</span><span class="arrow">↗</span></div>
+          </a>
+          <a class="project-card" href="https://github.com/dataanalystnishthadubey/power-bi-practise" target="_blank" rel="noreferrer">
+            <div>
+              <h3>Power BI Practice</h3>
+              <p>A growing collection of Power BI concepts and reporting practice.</p>
+            </div>
+            <div class="project-meta"><span class="tag">Power BI</span><span class="arrow">↗</span></div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="container">
+        <div class="eyebrow">Let’s connect</div>
+        <h2>Have data that needs answers?</h2>
+        <p>Explore my repositories or start a conversation through GitHub. I’m open to data analysis, reporting, and visualization projects.</p>
+        <a class="button" href="https://github.com/dataanalystnishthadubey" target="_blank" rel="noreferrer">Visit my GitHub</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Nishtha Dubey</span>
+      <div class="footer-links">
+        <a href="https://github.com/dataanalystnishthadubey" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
