@@ -1,7 +1,8 @@
 # Nishtha Dubey | Data Analyst
 
 Personal portfolio website for Nishtha Dubey, a data analyst specializing in SQL,
-SQLite, Microsoft Excel, and Power BI.
+SQLite, Microsoft Excel, Power BI, and AI-assisted analysis with ChatGPT, GitHub
+Copilot, and prompt engineering.
 
 **Live site:** https://dataanalystnishthadubey.github.io
 
